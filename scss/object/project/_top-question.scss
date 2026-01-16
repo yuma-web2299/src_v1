@@ -1,0 +1,201 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+// .cp_qa *, .cp_qa *:after, .cp_qa *:before {
+//   box-sizing: border-box;
+// }
+.p-question_inner {
+  margin-top: 3.85rem;
+  @include pc ($md) {
+    margin-top: 3.575rem;
+  }
+}
+
+.p-question_boxes > input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.p-question_boxes {
+  // position: relative;
+	overflow: hidden;
+	width: 100%;
+	border-bottom: 0.05rem solid $black-color;
+  &:first-child {
+    border-top: 0.05rem solid $black-color;
+  }
+}
+
+.p-question_box {
+	transition: all 0.3s linear;
+}
+
+
+
+.p-question_box-arrow {
+  position: relative;
+  display: inline-block;
+  width: 1.362rem;
+  height: 0.924rem;
+  transition: transform 0.3s ease;
+}
+
+.p-question_box-arrow::before,
+.p-question_box-arrow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 11.3px;
+  border-radius: 9999px;
+  background-color: #000000;
+  // transform-origin: 50% calc(100% - 0.5px);
+  transform-origin: center bottom;
+}
+
+.p-question_box-arrow::before {
+  transform: rotate(37.55deg);
+}
+
+.p-question_box-arrow::after {
+  transform: rotate(-37.55deg);
+}
+
+.p-question_boxes input:checked
+~ .p-question_box
+.p-question_box-arrow {
+  transform: rotate(180deg);
+}
+
+.p-question_box input {
+	position: absolute;
+	opacity: 0;
+}
+/* 質問 */
+.p-question_box label {
+  width: 100%;
+	font-size: 1.6rem;
+	line-height: 1.875;
+	position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+	margin: 0 0 0 0;
+	padding: 1.7rem 1.457rem 0.85rem 5.5rem;
+	cursor: pointer;
+  // transition: all 0.4s ease-in-out;
+	// border-bottom: 1px solid #1b2538;
+  @include pc($md) {
+    padding: 1.975rem 2.9rem 1.475rem 6.45rem;
+    font-size: 1.7rem;
+    line-height: 1.765;
+    }
+  &::before {
+    position: absolute;
+    content: "";
+    top: 52%;
+    left: -0.05rem;
+    background: url(../img/グループ\ 89.svg) center/cover;
+    width: 3.5rem;
+    height: 3.5rem;
+    transform: translateY(-50%);
+    @include pc($md) {
+      top: 50%;
+      left: 1.95rem;
+    }
+  }
+}
+
+.p-puestion_box-text {
+  width: 23.3rem;
+  @include pc($md) {
+    width: 100%;
+  }
+}
+
+/* 答え */
+.p-question_answer {
+  position: relative;
+	overflow: hidden;
+	max-height: 0;
+  opacity: 0; /* 閉じた状態では透明 */
+  // transform: scaleY(0); /* 閉じた状態では縦方向に完全に縮小 */
+  // transform-origin: center; /* 拡大・縮小の基準点を中心に設定 */
+  transition: max-height 0.3s linear, opacity 0.3s linear;
+	color: $main-color;
+  font-weight: bold;
+  font-size: 1.6rem;
+  line-height: 1.875;
+	background: rgba(203, 0, 0, 0.098);
+  position: relative;
+  // padding: 1.7rem 4.7rem 0.9rem 5.5rem;
+	border-top: 0.05rem solid $black-color;
+  @include pc($md) {
+    transform: scaleY(0); /* 閉じた状態では縦方向に完全に縮小 */
+    transform-origin: center;
+    transition: max-height 0.3s linear, opacity 0.3s linear, transform 0.3s linear;
+
+  }
+  &::before {
+    position: absolute;
+    content: "";
+    top: 50%;
+    left: -0.05rem;
+    background: url(../img/グループ\ 90.svg) center/cover;
+    width: 3.5rem;
+    height: 3.5rem;
+    transform: translateY(-50%);
+    @include pc($md) {
+      left: 1.95rem;
+    }
+  }
+}
+.p-question_answer p {
+	padding: 1.7rem 4.7rem 0.9rem 5.5rem;
+  @include pc($md) {
+    padding: 1.9rem 6.45rem 1.5rem 6.45rem;
+    font-size: 1.7rem;
+    line-height: 1.765;
+    }
+}
+/* 質問を開いた時の仕様 */
+/* --アイコン */
+.p-question_box input:checked + label {
+	color: $black-color;
+}
+/* --答えの高さ */
+.p-question_boxes input:checked ~ .p-question_answer {
+  opacity: 1; /* 開いた状態では完全に表示 */
+  // transform: scaleY(1); /* 開いた状態では縦方向に元のサイズに拡大 */
+  max-height: 50rem;
+  @include pc ($md) {
+    max-height: 6.5rem;
+    transform: scaleY(1); /* 開いた状態では縦方向に元のサイズに拡大 */
+  }
+}
+/* 質問をクリックした時のアイコンの動き */
+// .p-question_box label::after {
+// 	line-height: 1.6;
+// 	position: absolute;
+// 	top: 44%;
+// 	right: 2.882rem;
+// 	display: block;
+// 	transition: all 0.3s linear;
+// 	text-align: center;
+// }
+// .p-question_box input[type=checkbox] + label::after {
+// 	content: '';
+//   width: 12px;
+//   height: 12px;
+//   border: 0.1rem solid;
+//   border-color: transparent #565656 #565656 transparent;
+//   transform: rotate(45deg);
+// }
+// .p-question_box input[type=checkbox]:checked + label::after {
+// 	transform: rotate(225deg);
+// }

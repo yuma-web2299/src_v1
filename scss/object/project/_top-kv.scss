@@ -1,0 +1,85 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+/* p-kv */
+.p-kv {
+  aspect-ratio: 375 / 550;
+  // background: linear-gradient(rgba(80, 80, 80, 0.502),rgba(80, 80, 80, 0.502));
+  position: relative;
+  @include pc($md) {
+    // background: linear-gradient(rgba(80, 80, 80, 0.502),rgba(80, 80, 80, 0.502));
+    aspect-ratio: 1080 / 470;
+    height: 100%;
+  }
+  &::before {
+    content: "";
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(80, 80, 80, 0.502),rgba(80, 80, 80, 0.502));
+    z-index: 5;
+  }
+}
+
+.p-kv__sub-page {
+  position: relative;
+  &::before {
+    content: "";
+    top: 0;
+    left: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(80, 80, 80, 0.502),rgba(80, 80, 80, 0.502));
+    z-index: 5;
+  }
+}
+
+.p-kv__boxes {
+  margin-top: 5rem;
+  @include pc ($md) {
+    margin-top: 8rem;
+  }
+  position: relative;
+}
+
+.p-kv_inner {
+  position: absolute;
+  width: 100%;
+  top: 20.8rem;
+  text-align: center;
+  z-index: 10;
+  line-height: 1.667;
+  @include pc($md) {
+    // padding-left: 1rem;
+    top: 39%;
+    transform: translateY(0);
+    line-height: 1.5;
+  }
+  &.__sub {
+    top: 12.4rem;
+    line-height: 2.4;
+    @include pc($md) {
+      top: 37%;
+    }
+  }
+}
+
+.p-kv_title {
+  color: $white-color;
+  font-size: 3rem;
+  letter-spacing: 0;
+  font-weight: bold;
+  @include pc($md) {
+    font-size: 4rem;
+  }
+}
+
+.p-kv_title__sub {
+  color: $white-color;
+  font-size: 2.5rem;
+  font-weight: bold;
+}
+

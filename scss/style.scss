@@ -1,0 +1,24 @@
+// resetの読み込み
+@use './foundation/reset';
+
+// baseの読み込み
+@use './foundation/base';
+
+// layoutの読み込み
+@use './layout/header';
+@use './layout/footer';
+
+// pageの読み込み
+@use './object/component/component';
+@use './object/project/top-kv';
+@use './object/project/top-catch';
+@use './object/project/top-concept';
+@use './object/project/top-reason';
+@use './object/project/top-voice';
+@use './object/project/top-flow';
+@use './object/project/top-question';
+@use './object/project/top-blog';
+@use './object/project/plan';
+@use './object/project/contact-form';
+@use './object/project/result';
+

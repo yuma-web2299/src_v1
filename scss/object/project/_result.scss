@@ -1,0 +1,305 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+// .p-result_breadcrumb {
+//   padding-bottom: 0.6rem;
+// }
+
+// .p-result_breadcrumb-title {
+//   line-height: 1.25;
+//   margin-top: -1rem;
+//   padding-bottom: 0.6rem;
+//   @include pc($md) {
+//     margin-top: 0;
+//   }
+// }
+
+.p-result_inner {
+  margin-top: 4.9rem;
+  margin-bottom: 6.1rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: 4.1rem;
+  @include pc($md) {
+    margin-top: 4rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    row-gap: 6.1rem;
+    justify-content: space-between;
+    // justify-content: center;
+  }
+}
+
+.p-result_box {
+  @include pc($md) {
+    width: 38.7rem;
+  }
+  &__detail {
+    @include pc($md) {
+      width: 100%;
+    }
+  }
+}
+
+.p-result_link {
+  transition: all 0.4s ease-in-out;
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.p-result_img-wrapper {
+  height: 23.6rem;
+  display: block;
+  @include pc($md) {
+    height: 27.3rem;
+  }
+  &__detail {
+    height: 23.6rem;
+    display: block;
+    @include pc($md) {
+      height: 40rem;
+    }
+  }
+  &__article {
+    width: 16rem;
+    height: 11.3rem;
+    display: block;
+    @include pc($md) {
+      width: 26rem;
+      height: 18.3rem;
+    }
+  }
+}
+
+.p-result_img {
+  display: block;
+  width: 100%;
+  height: 23.6rem;
+  @include pc($md) {
+    height: 27.3rem;
+  }
+  &__detail {
+    display: block;
+    height: 23.6rem;
+    object-fit: cover;
+    @include pc($md) {
+      height: 40rem;
+    }
+  }
+  &__article {
+    display: block;
+    width: 100%;
+    height: 11.3rem;
+    object-fit: cover;
+    @include pc($md) {
+      height: 18.3rem;
+    }
+  }
+}
+
+.p-result_txt-wrapper {
+  margin-top: 2rem;
+  &__detail {
+    margin-top: 3rem;
+    @include pc($md) {
+      margin-top: 5rem;
+    }
+  }
+  &__article {
+    width: 15.5rem;
+    height: auto;
+    margin-left: 2rem;
+    @include pc($md) {
+      width: 59rem;
+      margin-left: 3rem;
+    }
+  }
+}
+
+.p-result_title {
+  font-size: 2rem;
+  font-weight: bold;
+  line-height: 1.25;
+  display: -webkit-box;        /* Flexboxの一種を利用 */
+  -webkit-box-orient: vertical; /* 縦方向に制御 */
+  -webkit-line-clamp: 2;       /* 行数を指定 → ここで3行に制限 */
+  overflow: hidden;            /* はみ出した部分は非表示 */
+  &__mt3 {
+    @include pc($md) {
+      margin-top: 3rem;
+    }
+  }
+  &__detail {
+    line-height: 1.5;
+    @include pc($md) {
+      font-size: 2.5rem;
+      line-height: 1.6;
+    }
+  }
+  &__article {
+    font-size: 1.7rem;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    height: 5.6rem;
+    line-height: 1.647;
+    display: -webkit-box;        /* Flexboxの一種を利用 */
+    -webkit-box-orient: vertical; /* 縦方向に制御 */
+    -webkit-line-clamp: 2;       /* 行数を指定 → ここで3行に制限 */
+    overflow: hidden;            /* はみ出した部分は非表示 */
+    @include pc($md) {
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+  }
+}
+
+.p-result_date {
+  font-size: 1.8rem;
+  margin-top: 1rem;
+  text-align: right;
+  line-height: 1.778;
+  &__detail {
+    text-align-last: left;
+    margin-top: 0.6rem;
+    line-height: 1.765;
+    font-size: 1.7rem;
+    @include pc($md) {
+      margin-top: 1.5rem;
+    }
+  }
+  &__article {
+    margin-top: 0.393rem;
+    line-height: 1.765;
+    font-size: 1.7rem;
+    @include pc($md) {
+      margin-top: 1.3rem;
+      line-height: 1;
+      margin-left: 0.4rem;
+    }
+  }
+}
+
+.p-result_pagination {
+  @include pc($md) {
+    margin-top: 6.1rem;
+  }
+}
+
+.p-result_profile {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2.05rem;
+  @include pc($md) {
+    flex-direction: row;
+    margin-top: 5.5rem;
+  }
+}
+
+.p-result_profile-list {
+  border: 0.5px solid #707070;
+  box-sizing: border-box;
+  width: 33.5rem;
+  @include pc($md) {
+    width: 40rem;
+    margin-top: 0.1rem;
+  }
+}
+
+.p-result_profile-item {
+  display: flex;
+  width: 33.5rem;
+  // height: 3.8rem;
+  &:not(:last-child) {
+    border-bottom: 0.5px solid #707070;
+    box-sizing: border-box;
+  }
+  @include pc($md) {
+    width: 40rem;
+      
+    }
+}
+
+.p-result_profile-th {
+  // display: inline-block;
+  display: flex;
+  // align-items: center;
+  width: 12rem;
+  background: $gray-color;
+  padding: 0.4rem 1rem 0.4rem 1rem;
+  // padding-top: 0.75rem;
+  // padding-bottom: 0;
+  font-size: 1.8rem;
+  font-weight: bold;
+  line-height: 1.667;
+  // padding-left: 1rem;
+  @include pc($md) {
+  padding: 0.375rem 2rem 0.375rem 2rem;
+    width: 14rem;
+    // padding-left: 2rem;
+    // padding-top: 0.75rem;
+    // padding-bottom: 0;
+  }
+}
+
+.p-result_profile-td {
+  display: flex;
+  width: 21.5rem;
+  border-left: 0.5px solid #707070;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 0.4rem 1rem 0.4rem 1rem;
+  // padding-top: 0.75rem;
+  // padding-bottom: 0;
+  // padding-left: 1rem;
+  font-size: 1.8rem;
+  white-space: normal;
+  word-break: break-word;
+  @include pc($md) {
+  padding: 0.375rem 2rem 0.375rem 2rem;
+    // padding-left: 2rem;
+    // padding-top: 0.75rem;
+    // padding-bottom: 0rem;
+    line-height: 1.67;
+    width: 26rem;
+  }
+}
+
+.p-result_profile-description {
+  margin-top: 2.8rem;
+  @include pc($md) {
+    width: 42rem;
+    margin-left: 4rem;
+    margin-top: 0;
+  }
+}
+
+.p-result_profile-txt {
+  font-size: 1.8rem;
+  line-height: 1.667;
+}
+
+.p-result_article {
+  margin-top: 6.3rem;
+  @include pc($md) {
+    margin-top: 10rem;
+  }
+}
+
+.p-result_inner__article {
+  margin-top: 2rem;
+  @include pc($md) {
+    margin-top: 3rem;
+  }
+}
+
+.p-result_box__article {
+  display: flex;
+  &:not(:first-child) {
+    margin-top: 2rem;
+    @include pc($md) {
+      margin-top: 3rem;
+    }
+  }
+}

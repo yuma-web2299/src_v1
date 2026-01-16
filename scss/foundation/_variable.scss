@@ -1,0 +1,23 @@
+
+/* 色管理用の変数 */
+$white-color: #FFFFFF;
+$black-color: #000000;
+$gray-color: #E8E8E8;
+$main-color: #CB0000;
+$top-arrow-color:rgba(0, 0, 0, 0.502);
+
+/* コンテンツ幅管理用の変数 */
+$content-width: 960px;
+
+/* z-index管理用の変数 */
+$z-index-back: -1;
+$z-index-default: 1;
+$z-index-page-top: 50;
+$z-index-header: 100;
+$z-index-menu: 150;
+$z-index-modal: 200;
+
+@function vw($pixelSize, $baseWidth: 880) {
+  @return calc($pixelSize / $baseWidth * 100vw);
+}
+

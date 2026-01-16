@@ -1,0 +1,230 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+.p-charge_inner {
+  margin-top: 3.9rem;
+  @include pc($md) {
+    margin-top: 4rem;
+  }
+}
+
+.p-charge_box-wrapper {
+  display: flex;
+  flex-direction: column;
+  @include pc($md) {
+    flex-direction: row;
+    column-gap: 7.9rem;
+  }
+}
+
+.p-charge_box {
+  width: 21rem;
+  height: 6rem;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  background: $main-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &:not(:first-child) {
+    margin-top: 5.8rem;
+    @include pc($md) {
+      margin-top: 0;
+    }
+  }
+  &.__left {
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.65;
+    @include pc($md) {
+      margin-right: 0;
+    }
+  }
+  &.__right {
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    line-height: 1.65;
+    @include pc($md) {
+      margin-left: 0;
+    }
+    &::before {
+      position: absolute;
+      content: "";
+      background: url(../img/plus.svg);
+      top: -3.9rem;
+      left: 50%;
+      width: 19px;
+      height: 19px;
+      transform: translateX(-50%);
+      @include pc($md) {
+        top: 50%;
+        left: calc(-3.05rem + -1.9rem);
+        transform: translateY(-50%);
+      }
+    }
+  }
+}
+
+.p-charge_txt {
+  margin-top: 4.7rem;
+  line-height: 1.875;
+  @include pc($md) {
+    line-height: 1.667;
+    font-size: 1.8rem;
+  }
+}
+
+
+/*プランのテーブル*/
+.p-plan-table {
+  margin-top: 0.6rem;
+  overflow-x: scroll;
+  width: 100%;
+  @include pc($md) {
+    margin-top: 5rem;
+    overflow-x: hidden;
+  }
+}
+
+.p-plan-table__list {
+  width: 67rem;
+  @include pc($md) {
+    width: 88rem;
+  }
+}
+
+.p-plan-table__none {
+  width: 16.9rem;
+  height: 3rem;
+  @include pc($md) {
+    width: 22rem;
+  }
+}
+
+.p-plan-table__column-title {
+  width: 16.9rem;
+  height: 6.6rem;
+  font-size: 2rem;
+  color: $white-color;
+  font-weight: bold;
+  background: $black-color;
+  text-align: center;
+  line-height: 1.25;
+  @include pc($md) {
+    width: 22rem;
+    height: 5rem;
+    line-height: 1.65;
+  }
+  &.__accent {
+    background: $main-color;
+  }
+  & span {
+    font-size: 1.7rem;
+    line-height: 1.941;
+  }
+}
+
+.p-plan-table__list tbody tr {
+  &:nth-child(even) {
+    background: rgba(80, 80, 80, 0.149);
+  }
+}
+
+// .p-plan-table__list tbody th {
+//   padding-left: 0.95rem;
+//   padding-top: 3rem;
+//   padding-bottom: 2.5rem;
+//   @include pc($md) {
+//     padding-left: 2rem;
+//     padding-top: 3.2rem;
+//     padding-bottom: 2.8rem;
+//   }
+// }
+
+
+
+.p-plan-table__row-title {
+  font-size: 1.6rem;
+  line-height: 1.563;
+  padding-left: 1rem;
+  padding-top: 3.2rem;
+  padding-bottom: 2.8rem;
+  @include pc($md) {
+    font-size: 1.7rem;
+    padding-left: 2rem;
+    line-height: 1.471;
+  }
+  &.__bold {
+    border-top: 0.05rem solid #000;
+    font-weight: bold;
+    line-height: 1.875;
+    padding-left: 0.95rem;
+    padding-top: 3rem;
+    padding-bottom: 2.5rem;
+    @include pc($md) {
+      padding-left: 1.95rem;
+      line-height: 1.765;
+    }
+  }
+  &.__border {
+    border-bottom: 0.05rem solid #000;
+    padding-top: 1.9rem;
+    padding-bottom: 1.6rem;
+    @include pc($md) {
+      padding-top: 3.2rem;
+      padding-bottom: 2.8rem;
+    }
+  }
+}
+
+.p-plan-table__row-txt {
+  border-left: 0.05rem solid #000;
+  text-align: center;
+  font-size: 1.7rem;
+  &.__red {
+    color: $main-color;
+  }
+  &.__border {
+    border-bottom: 0.05rem solid #000;
+  }
+  &.__bold {
+    font-weight: bold;
+    font-size: 2.2rem;
+    line-height: 1.5;
+    padding-top: 2.9rem;
+    padding-bottom: 2.3rem;
+  }
+}
+
+.p-plan-table__line {
+  width: 3rem;
+  height: 0.1rem;
+  background-color: $black-color;
+  display: block;
+  margin: 0 auto;
+}
+
+
+
+.p-plan-table__circle {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: #000;
+  &.__red {
+    background: $main-color;
+  }
+}
+
+.p-plan_txt {
+  margin-top: 5.95rem;
+  line-height: 1.875;
+  @include pc($md) {
+    margin-top: 2.8rem;
+    font-size: 1.7rem;
+    line-height: 1.471;
+  }
+}

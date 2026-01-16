@@ -1,0 +1,304 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+
+
+/* p-about */
+.p-about {
+  background: url(../img/SP_About.jpg) center/cover;
+  @include pc($md) {
+    background: url(../img/About.jpg) center/cover;
+    aspect-ratio: 1080 / 500;
+    height: 100%;
+  }
+}
+
+.p-about_inner {
+  @include pc($md) {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+}
+
+.p-about_box {
+  @include pc($md) {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    
+  }
+}
+
+.p-about_title {
+  writing-mode: vertical-rl;
+  margin: 0 auto;
+  font-size: 2.5rem;
+  letter-spacing: 0.2em;
+  @include pc($md) {
+    font-size: 3rem;
+    margin-left: 3.5rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+.p-about_txt {
+  font-size: 1.6rem;
+  letter-spacing: 0.25em;
+  writing-mode: vertical-rl;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 2.4rem;
+  line-height: 1.65;
+  @include pc($md) {
+    margin-top: 0;
+    font-size: 1.8rem;
+    letter-spacing: 0.4em;
+    line-height: 4.8rem;
+    margin-left: 5.5rem;
+    margin-right: 0;
+
+  }
+}
+
+/* p-service */
+.p-service {
+  background-color: rgba(77, 150, 0, 0.102);
+}
+
+.p-service_contents {
+  margin-top: 3.8rem;
+  @include pc($md) {
+    margin-top: 6.8rem;
+  }
+}
+
+.p-service_box {
+  @include pc($md) {
+    display: flex;
+  }
+}
+
+.p-service_box:not(:first-child) {
+  margin-top: 5rem;
+  @include pc($md) {
+    margin-top: 8rem;
+  }
+}
+
+.p-service_box:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+// SPを途中で止めたい。500pxくらいで
+.p-service_img-box {
+  // max-width: 600px;
+  // width: min(vw(600, 960), 600px);
+  max-width: 50rem;
+  @include pc($md) {
+    max-width: 100%;
+    width: 60rem;
+  }
+}
+
+.p-service_img-name {
+  margin-top: 0.5rem;
+  @include pc($md) {
+    margin-top: 1.9rem;
+  }
+}
+
+.p-service_img-name.__even {
+  @include pc($md) {
+    text-align: right;
+  }
+}
+
+.p-service_txt-box {
+  background-color: rgba(77, 150, 0, 1);
+  color: rgba(255, 255, 255, 1);
+  padding: 2rem 2rem 1.2rem;
+  margin-top: 0.7rem;
+  position: relative;
+  @include pc($md) {
+    margin-top: 14.5rem;
+    width: 32rem;
+    padding: 5rem 0.5rem 4.2rem 4rem;
+  }
+  &.__right {
+    @include pc($md) {
+      &::before {
+        content: "";
+        width: 18rem;
+        height: 100%;
+        background: rgba(77, 150, 0, 1);
+        top: 0;
+        left: -18rem;
+        position: absolute;
+        z-index: -1;
+      }
+    }
+  }
+  &.__left {
+    @include pc($md) {
+      &::after {
+        content: "";
+        width: 18rem;
+        height: 100%;
+        background: rgba(77, 150, 0, 1);
+        top: 0;
+        right: -18rem;
+        position: absolute;
+        z-index: -1;
+      }
+    }
+  }
+}
+
+
+
+.p-service_txt-title {
+  font-size: 2rem;
+  line-height: 1.25;
+  @include pc($md) {
+    font-size: 2.5rem;
+    line-height: 1.32;
+  }
+}
+
+.p-service_txt-desc {
+  margin-top: 1.4rem;
+  line-height: 1.563;
+  @include pc($md) {
+    margin-top: 1.7rem;
+  }
+}
+
+.p-service_txt-desc__first {
+  @include pc($md) {
+    margin-top: 1.7rem;
+  }
+}
+
+/* p-works */
+.p-works_contents {
+  margin-top: 3.8rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  column-gap: 40px;
+  @include pc($md) {
+    flex-direction: row;
+    margin-top: 6.8rem;
+    
+  }
+}
+
+.p-works_box {
+  @include pc($md) {
+    width: calc((100% - 120px) / 4);
+  }
+}
+
+.p-works_box:not(:first-child) {
+  margin-top: 2.2rem;
+  @include pc($md) {
+    margin-top: 0;
+  }
+}
+
+.p-works_box {
+  @include pc($md) {
+    width: calc((100% - 120px) / 4);
+  }
+  &:nth-child(1) .p-works_txt br{
+    display: none;
+    @include pc($md) {
+      display: inline;
+    }
+  }
+}
+
+// .p-works_box {
+//   transition: 0.2s ease-in-out;
+// }
+
+// .p-works_box:hover {
+//   cursor: pointer;
+//   opacity: 0.7;
+// }
+
+.p-works_txt {
+  margin-top: .9rem;
+  font-size: 1.6rem;
+  line-height: 1.563;
+  @include pc($md) {
+    margin-top: 1.9rem;
+  }
+}
+
+/* モーダル全体 */
+.modal-open {
+  transition: 0.2s ease-in-out;
+  &:hover {
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  
+}
+
+.modal-area {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99;
+}
+
+/* モーダル外の背景 */
+.modal-bg {
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  opacity: .502;
+  // background-color: rgba(0, 0, 0, 0.502);
+}
+/* モーダル外の内容部分 */
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: auto;
+  background: #fff;
+  padding: 2rem;
+  width: calc(100% - 6rem);
+  @include pc($md) {
+    padding: 1.5rem;
+    width: auto;
+  }
+}
+
+.modal_img-wrapper {
+  aspect-ratio: 420 / 220;
+}
+
+.modal_txt {
+  margin-top: 0.9rem;
+  font-size: 1.6rem;
+}
+
+/* ウィンドウを閉じるボタン */
+.modal-cancel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  cursor: pointer;
+  font-size: 2rem;
+}
+
+

@@ -1,0 +1,234 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+/* p-contact */
+.p-contact_txt {
+  font-size: 1.6rem;
+  line-height: 1.875;
+  @include pc($md) {
+    font-size: 1.8rem;
+    line-height: 1.667;
+    text-align: center;
+  }
+}
+
+.p-contact_form-dox {
+  margin-top: 3.2rem;
+  @include pc($md) {
+    margin-top: 6.5rem;
+  }
+}
+
+.p-contact_form__item {
+  @include pc($md) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &.__title-top {
+      align-items: start;
+    }
+  }
+}
+
+// .p-contact_form__item:nth-child(1),
+// .p-contact_form__item:nth-child(2),
+// .p-contact_form__item:nth-child(3),
+// .p-contact_form__item:nth-child(4) {
+//   @include pc($md) {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//   }
+// }
+
+.p-contact_form__item:not(:first-child) {
+  margin-top: 1.3rem;
+  @include pc($md) {
+    margin-top: 2.9rem;
+  }
+}
+
+.p-contact_form_item:nth-child(2) {
+  display: flex;
+  align-items: center;
+}
+
+.p-contact_form_item:nth-child(2) .p-contact_form_detail {
+  margin-left: 5rem;
+}
+
+.p-contact_form__item:nth-child(5) {
+  @include pc($md) {
+    margin-top: 2.6rem;
+  }
+}
+
+.p-contact_form__item:last-child {
+  margin-top: 0.6rem;
+  @include pc($md) {
+    margin-top: 2.7rem;
+  }
+}
+
+
+.p-contact_form__heading {
+  font-size: 1.6rem;
+  line-height: 2.063;
+  & label {
+    cursor: pointer;
+  }
+  @include pc($md) {
+    font-size: 2rem;
+    line-height: 1.5;
+    margin-top: 0.6rem;
+  }
+  // line-height: 1.65;
+  // &.__checkbox {
+  //   line-height: 1.35;
+  //   @include pc($md) {
+  //     line-height: 1.65;
+  //   }
+  // }
+}
+
+.p-contact_form__detail {
+  border: 0.05rem solid $black-color;
+  box-sizing: border-box;
+  margin-top: 0.2rem;
+  line-height: 2.2;
+  @include pc($md) {
+    width: 71.1rem;
+    margin-top: 0;
+  }
+  &.__checkbox {
+    border: none;
+    margin-top: -0.1rem;
+  }
+  // @include pc($md) {
+  //   width: 63rem;
+  // }
+}
+
+// .p-contact_form_detail.__other{
+//   @include pc($md) {
+//     width: 100%;
+//     margin-top: 1rem;
+//   }
+// }
+
+// .p-contact_form_detail.__checkbox {
+//   @include pc($md) {
+//     width: 100%;
+//   }
+// }
+
+.p-contact_form__input {
+  width: 100%;
+  padding: 0.55rem 2rem 0.05rem;
+  font-size: 1.5rem;
+  &::placeholder {
+    color: rgba(178, 178, 178, 1);
+  }
+}
+
+.p-contact_form__checkbox-item {
+    font-size: 1.6rem;
+    line-height: 1.875;
+    height: 3rem;
+    &:not(:first-child) {
+      margin-top: 0.9rem;
+    }
+    &:nth-child(3) {
+    margin-top: 1.1rem;
+    }
+  @include pc($md) {
+    font-size: 1.8rem;
+  }
+}
+
+.p-contact_form__checkbox-label {
+  cursor: pointer;
+}
+
+// .p-contact_form_checkbox {
+//   appearance: button;
+// }
+
+.p-contact_form__textarea {
+  width: 100%;
+  // height: 19rem;
+  // ボーダー含めた高さ調整できなかったため無理やり
+  height: 18.9rem;
+  padding: 1.2rem 2rem;
+  resize: none;
+  font-size: 1.5rem;
+  line-height: 1.667;
+  @include pc($md) {
+    height: 30rem;
+  }
+}
+
+
+.c-visibility-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.p-contact_form__checkbox-txt {
+  font-size: 1.6rem;
+  cursor: pointer;
+  display: inline-block;
+  /* ↓ボックスの2remと左1rem*/
+  padding-left: 3rem;
+  position: relative;
+  // line-height: 1.563;
+  @include pc($md) {
+    font-size: 1.8rem;
+    padding-left: 4rem;
+    // line-height: 1.389;
+    line-height: 1.667;
+    // padding-top: 0.2rem;
+  }
+
+}
+/*チェックされた時*/
+input[type=radio]:checked+.p-contact_form_label-txt::after,
+input[type=checkbox]:checked+.p-contact_form__checkbox-txt::after {
+  opacity: 1;
+}
+
+/*チェックボックスの枠*/
+.p-contact_form__checkbox-txt::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  border: 0.05rem solid #000;
+  // transform: translateY(-50%);
+  background: #fff;
+}
+
+/*チェックボックスのアイコン*/
+.p-contact_form__checkbox-txt::after {
+  content: "";
+  display: block;
+  width: 0.6rem;
+  height: 1.2rem;
+  position: absolute;
+  top: 43%;
+  left: 0.3rem;
+  transform: rotate(35deg) skewY(16deg) translateY(-50%);
+  transform-origin: center right;
+  border-right: 0.2rem solid $black-color;
+  border-bottom: 0.2rem solid $black-color;
+  opacity: 0;
+}

@@ -1,0 +1,250 @@
+@use '../foundation/mixin' as *;
+@use '../foundation/variable' as *;
+
+.l-header {
+  height: 5rem;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  color: $black-color;
+  background: $white-color;
+  @include pc($md) {
+    height: 8rem;
+    &.change-color {
+      color: #000;
+      transition: color 0.2s ease-out;
+    }
+  }
+}
+
+.l-header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  @include pc($md) {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 1080px;
+  }
+}
+
+.l-header-logo {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-left: 2rem;
+  &.change-color {
+    color: #000;
+    transition: color 0.2s ease-out;
+  }
+  @include pc($md) {
+    margin-left: min(vw(100,1080), 100px);
+
+    // margin-right: min(vw(80,1080), 80px);
+  }
+}
+
+.l-header-logo_img-wrapper {
+  width: 2.131rem;
+  height: 3.129rem;
+  @include pc($md) {
+    width: 3.203rem;
+    height: 4.935rem;
+  }
+}
+
+.l-header-logo_link {
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  column-gap: 0.632rem;
+  transition: all 0.4s ease-in-out;
+  &:hover {
+    cursor: pointer;
+    opacity: 0.7;
+  }
+  @include pc($md) {
+    height: 8rem;
+    column-gap: 0.997rem;
+  }
+}
+
+.l-header-logo_title {
+  font-size: 1.3rem;
+  line-height: 1.15;
+  @include pc($md) {
+    font-size: 2.0rem;
+    & span {
+      font-size: 1.5rem;
+      line-height: 1.533;
+    }
+  }
+}
+
+.l-header-nav {
+  position: fixed;
+  top: 5rem;
+  right: -120%;
+  width: 30rem;
+  background: $main-color;
+  transition: all 0.5s ease-in-out;
+  @include pc($md) {
+    position: static;
+    display: flex;
+    align-items: center;
+    padding-right: min(vw(100,1080), 100px);
+    background: $white-color;
+    width: auto;
+  }
+}
+
+.l-header-nav.active {
+  // transition: all 0.5s ease-out;
+  right: 0;
+  color: $white-color;
+}
+
+.l-header-nav_list {
+  display: block;
+  @include pc($md) {
+  display: flex;
+  }
+}
+
+.l-header-nav_item {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: $white-color;
+  @include pc($md) {
+    color: $black-color;
+    font-size: min(vw(17,1080), 17px);
+  }
+}
+
+.l-header-nav_link {
+  padding-left: 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  transition: all 0.4s ease-in-out;
+  &:hover {
+    cursor: pointer;
+    background: #000;
+  }
+  @include pc($md) {
+    // padding: min(vw(20,1080), 20px) min(vw(15.5,1080), 15.5px);
+    padding-left: min(vw(16.5,1080), 16.5px);
+    padding-right: min(vw(16.5,1080), 16.5px);
+    height: 8rem;
+    display: flex;
+    align-items: center;
+    &::before {
+      content: "";
+      width: calc(100% - 20px);
+      height: 0.2rem;
+      background: $main-color;
+      position: absolute;
+      bottom: 2rem;
+      left: 1rem;
+      border-radius: 0.1rem;
+      transform: scaleX(0);
+      transition: all 0.4s ease-in-out;
+      transform-origin: center;
+      }
+    &.change-color {
+      &::before {
+        background: #000;
+        }
+      }
+    &:hover {
+      opacity: 0.7;
+      background: none;
+      &::before {
+      transform: scaleX(1);
+      }
+      }
+  }
+}
+
+// .l-header-nav_contact {
+//   margin-left: 1.65rem;
+//   font-weight: bold;
+//   @include sp($md) {
+//     display: none;
+//   }
+// }
+
+.l-header-nav_contact {
+  display: none;
+  @include pc($md) {
+    display: block;
+    margin-left: 1.65rem;
+    font-weight: bold;
+  }
+}
+
+.c-hamburger-wrap {
+  height: 5rem;
+  width: 7.2rem;
+  background: $main-color;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &:hover {
+    cursor: pointer;
+  }
+  @include pc($md) {
+    display: none;
+  }
+}
+
+.c-hamburger {
+  display: block;
+  width: 3.2rem;
+  height: 2.8rem;
+  position: relative;
+  z-index: var(--z-index-modal);
+}
+
+.c-hamburger-bar {
+  width: 100%;
+  height: 0.4rem;
+  position: absolute;
+  left: 0;
+  background: $white-color;
+  transition: 0.5s;
+  border-radius: 0.4rem;
+}
+
+.c-hamburger-bar:nth-child(1) {
+  top: 0;
+}
+
+.c-hamburger-bar:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.c-hamburger-bar:nth-child(3) {
+  top: 100%;
+  transform: translateY(-100%);
+}
+
+
+.c-hamburger.active .c-hamburger-bar:first-child {
+  top: 50%;
+  transform: translate(0, -50%) rotate(45deg);
+}
+
+.c-hamburger.active .c-hamburger-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.c-hamburger.active .c-hamburger-bar:last-child {
+  top: 50%;
+  transform: translate(0, -50%) rotate(-45deg);
+}

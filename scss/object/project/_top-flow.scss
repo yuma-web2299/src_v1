@@ -1,0 +1,137 @@
+@use '../../foundation/mixin' as *;
+@use '../../foundation/variable' as *;
+
+.p-flow_inner {
+  margin-top: 3.6rem;
+  position: relative;
+  @include pc($md) {
+  margin-top: 5.3rem;
+  }
+}
+
+// .p-flow_list {
+//   position: relative;
+//   &::before {
+//     content: "";
+//     position: absolute;
+//     display: inline-block;
+//     background: url(../img/yajirusi-long_sp.svg);
+//     background-size: contain;
+//     top: 1.4rem;
+//     left: 0;
+//     width: 3.5rem;
+//     height: 67.2rem;
+//     @include pc($md) {
+//       background: url(../img/yajirusi-long.svg) center;
+//       background-size: contain;
+//       top: 2.2rem;
+//       left: 4.3rem;
+//       width: 3.5rem;
+//       height: 40.3rem;
+//     }
+//   }
+// }
+
+.p-flow_arrow {
+  position: absolute;
+  content: "";
+  display: inline-block;
+  top: 1.4rem;
+  left: 0.15rem;
+  width: 0.4rem;
+  height: 67.2rem;
+  margin: 0 1.47rem;
+  border-radius: 9999px;
+  background-color: $main-color;
+  @include pc($md) {
+    top: 2.2rem;
+    left: 4.4rem;
+    height: 40.9rem;
+  }
+}
+
+.p-flow_arrow::before,
+.p-flow_arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 0.2rem);
+  width: 0.4rem;
+  height: 2.47rem;
+  border-radius: 9999px;
+  background-color: $main-color;
+  transform-origin: 50% calc(100% - 0.2rem);
+}
+
+.p-flow_arrow::before {
+  transform: rotate(45deg);
+}
+
+.p-flow_arrow::after {
+  transform: rotate(-45deg);
+}
+
+.p-flow_item {
+  &:not(:first-child) {
+    margin-top: 3.6rem;
+  }
+  @include pc($md) {
+    display: flex;
+    justify-content: space-between;
+    &:not(:first-child) {
+      margin-top: 5.8rem;
+    }
+  }
+
+}
+
+.p-flow_title-box {
+  display: flex;
+  margin-left: auto;
+  margin-top: 0;
+  @include pc($md) {
+  margin-top: 0.9rem;
+  }
+}
+
+.p-flow_circle {
+  margin-top: 0.4rem;
+  margin-left: 0.8rem;
+}
+
+.p-flow_title {
+  color: $main-color;
+  font-weight: bold;
+  font-size: 2.2rem;
+  width: calc(13.2rem + 15.5rem);
+  // margin-left: 1.998rem;
+  margin-right: 0;
+  margin-left: auto;
+  display: block;
+  line-height: 1.5;
+  @include pc($md) {
+    // margin-left: 12.1rem;
+    // margin-left: 4.998rem;
+    margin-left: 5rem;
+    margin-right: 0;
+    width: 15.4rem;
+  }
+}
+
+.p-flow_detail {
+  font-size: 1.6rem;
+  // margin-left: 4.8rem;
+  margin-top: 0.9rem;
+  margin-right: 0;
+  margin-left: auto;
+  width: 28.7rem;
+  line-height: 1.875;
+  @include pc($md) {
+  font-size: 1.8rem;
+    width: 56.7rem;
+    margin-left: 3.8rem;
+    margin-top: 0;
+    margin-right: 0;
+    line-height: 1.667;
+  }
+}
